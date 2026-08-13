@@ -1,6 +1,6 @@
 # copy-fail-python
 
-A compact, zero-dependency Python proof-of-concept for **Copy Fail** ([CVE-2026-31431](https://nvd.nist.gov/vuln/detail/CVE-2026-31431)) — a Linux kernel local privilege escalation through `AF_ALG` and `splice()` that corrupts the page cache of a readable file such as `/usr/bin/su`.
+A compact, zero-dependency Python proof-of-concept for **Copy Fail** ([CVE-2026-31431](https://nvd.nist.gov/vuln/detail/CVE-2026-31431)), a Linux kernel local privilege escalation through `AF_ALG` and `splice()` that corrupts the page cache of a readable file such as `/usr/bin/su`.
 
 This is a port of the [Theori PoC](https://github.com/theori-io/copy-fail-CVE-2026-31431) with two practical changes: the `splice()` syscall is invoked via `ctypes` instead of C, making it run on **Python 3.7+** with nothing to compile, and the payload spawns a **`/bin/bash`** root shell rather than `/bin/sh`.
 
@@ -19,7 +19,7 @@ Check yours with `uname -r`. The exploit targets roughly kernels 4.9 through 6.1
 
 ## Usage
 
-Nothing to install — the exploit uses only the Python standard library. You need read access to the target binary (readable SUID binaries are the usual target) and a vulnerable kernel.
+Nothing to install: the exploit uses only the Python standard library. You need read access to the target binary (readable SUID binaries are the usual target) and a vulnerable kernel.
 
 ```bash
 python3 copy_fail_exp.py /usr/bin/su
@@ -37,7 +37,7 @@ Expected output on a vulnerable host:
 root
 ```
 
-Real output varies by kernel and timing; if the shell doesn't appear, re-run it — timing-dependent cache corruption sometimes needs a second attempt.
+Real output varies by kernel and timing. If the shell doesn't appear, re-run it; timing-dependent cache corruption sometimes needs a second attempt.
 
 ## Requirements
 
@@ -51,7 +51,7 @@ Real output varies by kernel and timing; if the shell doesn't appear, re-run it 
 ## References
 
 - [Theori PoC and writeup](https://github.com/theori-io/copy-fail-CVE-2026-31431)
-- [CVE-2026-31431 — NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-31431)
+- [CVE-2026-31431, NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-31431)
 
 ## Disclaimer
 
